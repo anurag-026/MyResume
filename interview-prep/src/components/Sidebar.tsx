@@ -31,8 +31,8 @@ export function Sidebar({
       )}
 
       <aside
-        className={`fixed top-0 left-0 h-full w-72 sm:w-80 bg-surface-raised border-r border-border z-50 flex flex-col transition-transform duration-300 lg:translate-x-0 lg:static lg:z-auto ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed top-0 left-0 h-full w-72 sm:w-80 bg-surface-raised border-r border-border z-50 flex flex-col transition-transform duration-300 lg:relative lg:translate-x-0 lg:shrink-0 lg:h-full lg:z-auto ${
+          isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         <div className="flex items-center justify-between p-4 border-b border-border-subtle shrink-0">
@@ -49,7 +49,7 @@ export function Sidebar({
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto p-3 space-y-1">
+        <nav className="flex-1 overflow-y-auto min-h-0 p-3 space-y-1">
           {sections.map((section) => {
             const isActive = activeSection === section.id;
             return (
@@ -83,7 +83,7 @@ export function Sidebar({
                 </button>
 
                 {isActive && (
-                  <div className="ml-3 mt-1 mb-2 pl-3 border-l border-border-subtle space-y-0.5 max-h-64 overflow-y-auto">
+                  <div className="ml-3 mt-1 mb-2 pl-3 border-l border-border-subtle space-y-0.5 max-h-48 overflow-y-auto overscroll-contain">
                     {section.questions.map((q) => (
                       <button
                         key={q.number}

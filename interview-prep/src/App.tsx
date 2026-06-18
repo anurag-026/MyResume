@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import data from './data/interview-data.json';
 import type { FilterType, InterviewData, Question } from './types';
 import { Header } from './components/Header';
@@ -61,13 +61,19 @@ export default function App() {
     return interviewData.sections.map((section) => ({ section, questions: section.questions }));
   }, [query, filter, activeSection, filteredQuestions]);
 
+  const mainRef = useRef<HTMLElement>(null);
+
+  const scrollMainToTop = useCallback(() => {
+    mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const handleSectionClick = useCallback((id: number) => {
     setActiveSection((prev) => (prev === id ? null : id));
     setQuery('');
     setFilter('all');
     setSidebarOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+    scrollMainToTop();
+  }, [scrollMainToTop]);
 
   const handleQuestionClick = useCallback((num: number) => {
     const q = interviewData.allQuestions.find((x) => x.number === num);
@@ -77,7 +83,8 @@ export default function App() {
       setExpandedQuestions((prev) => new Set(prev).add(num));
       setSidebarOpen(false);
       setTimeout(() => {
-        document.getElementById(`q-${num}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const el = document.getElementById(`q-${num}`);
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 100);
     }
   }, []);
@@ -107,10 +114,10 @@ export default function App() {
     setExpandAll(false);
   }, [query, filter, activeSection]);
 
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const scrollToTop = scrollMainToTop;
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row">
+    <div className="h-screen flex overflow-hidden">
       <Sidebar
         sections={interviewData.sections}
         activeSection={activeSection}
@@ -121,10 +128,10 @@ export default function App() {
         onClose={() => setSidebarOpen(false)}
       />
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
         <Header meta={interviewData.meta} onMenuClick={() => setSidebarOpen(true)} />
 
-        <main className="flex-1 overflow-y-auto">
+        <main ref={mainRef} className="flex-1 overflow-y-auto min-h-0">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
             {!query && filter === 'all' && activeSection === null && (
               <div className="mb-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-accent-muted/50 to-surface-raised border border-border-subtle animate-fade-in">
@@ -132,7 +139,7 @@ export default function App() {
               </div>
             )}
 
-            <div className="mb-6 sticky top-[57px] z-20 -mx-4 px-4 sm:-mx-6 sm:px-6 py-3 bg-surface/90 backdrop-blur-lg border-b border-border-subtle/50 sm:rounded-xl sm:border sm:mx-0 sm:px-4">
+            <div className="mb-6 sticky top-0 z-20 -mx-4 px-4 sm:-mx-6 sm:px-6 py-3 bg-surface/90 backdrop-blur-lg border-b border-border-subtle/50 sm:rounded-xl sm:border sm:mx-0 sm:px-4">
               <SearchBar
                 query={query}
                 onQueryChange={setQuery}

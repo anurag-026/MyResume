@@ -4,7 +4,7 @@
     "subtitle": "Complete Q&A from resume-backed interview prep",
     "totalQuestions": 230,
     "totalWithAnswers": 230,
-    "generatedAt": "2026-06-18T11:20:25.333Z"
+    "generatedAt": "2026-06-18T11:23:00.945Z"
   },
   "intro": "# Interview Question Bank — built line-by-line from resume-backend-optimized.tex\r\n\r\nEvery question below is something an interviewer can legitimately ask **because it's on your resume**. Sections 1–3 are the highest priority: they're the questions only YOU can answer, and fumbling them is fatal regardless of how good your Java is. Sections 4–12 are knowledge questions ordered by how often they appear at your target companies. Section 13 is scenario/behavioral. Section 14 maps company → likely round structure.\r\n\r\nLegend: ★ = asked extremely frequently · (trap) = designed to expose shallow claims",
   "sections": [

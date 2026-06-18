@@ -8,7 +8,7 @@ interface HeaderProps {
 
 export function Header({ meta, onMenuClick }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-30 bg-surface/80 backdrop-blur-xl border-b border-border-subtle">
+    <header className="shrink-0 z-30 bg-surface/80 backdrop-blur-xl border-b border-border-subtle">
       <div className="flex items-center gap-4 px-4 sm:px-6 py-3.5">
         <button
           onClick={onMenuClick}

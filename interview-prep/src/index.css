@@ -32,6 +32,12 @@ body {
   background: var(--color-surface);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  overflow: hidden;
 }
 
 ::selection {
