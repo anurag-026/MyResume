@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-surface: #0c0f14;
+  --color-surface-raised: #131820;
+  --color-surface-overlay: #1a2030;
+  --color-border: #2a3344;
+  --color-border-subtle: #1e2636;
+  --color-text: #e8edf5;
+  --color-text-muted: #8b9ab5;
+  --color-accent: #3b82f6;
+  --color-accent-hover: #60a5fa;
+  --color-accent-muted: #1e3a5f;
+  --color-star: #fbbf24;
+  --color-trap: #f87171;
+  --color-success: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+.prose-custom {
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+.prose-custom > *:first-child {
+  margin-top: 0;
+}
+
+.prose-custom > *:last-child {
+  margin-bottom: 0;
+}
+
+.prose-custom h1,
+.prose-custom h2,
+.prose-custom h3,
+.prose-custom h4 {
+  color: var(--color-text);
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose-custom h1 { font-size: 1.5rem; }
+.prose-custom h2 { font-size: 1.25rem; }
+.prose-custom h3 { font-size: 1.1rem; }
+
+.prose-custom p {
+  margin: 0.75em 0;
+  color: color-mix(in srgb, var(--color-text) 90%, transparent);
+}
+
+.prose-custom strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.prose-custom a {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-custom ul,
+.prose-custom ol {
+  margin: 0.75em 0;
+  padding-left: 1.5em;
+}
+
+.prose-custom li {
+  margin: 0.35em 0;
+  color: color-mix(in srgb, var(--color-text) 90%, transparent);
+}
+
+.prose-custom li::marker {
+  color: var(--color-text-muted);
+}
+
+.prose-custom blockquote {
+  margin: 1em 0;
+  padding: 0.75em 1em;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-accent-muted);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+}
+
+.prose-custom blockquote p {
+  margin: 0;
+}
+
+.prose-custom code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-surface-overlay);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  color: #93c5fd;
+}
+
+.prose-custom pre {
+  margin: 1em 0;
+  border-radius: 10px;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+}
+
+.prose-custom pre code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  line-height: 1.6;
+  display: block;
+  padding: 1em;
+}
+
+.prose-custom table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.9em;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.prose-custom th,
+.prose-custom td {
+  padding: 0.65em 1em;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.prose-custom th {
+  background: var(--color-surface-overlay);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.prose-custom td {
+  background: var(--color-surface-raised);
+}
+
+.prose-custom tr:hover td {
+  background: var(--color-surface-overlay);
+}
+
+.prose-custom hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1.5em 0;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out forwards;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.2s ease-out forwards;
+}
